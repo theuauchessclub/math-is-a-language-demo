@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Math Is a Language · Lesson 10</title>
+<style>:root{font:17px/1.6 system-ui,sans-serif;color:#101827;background:#f6f3eb;--navy:#101827;--muted:#46556a;--orange:#ff8a42;--ink:#171c23;--line:#c1c8ce;--card:#fff}
+*{box-sizing:border-box}body{margin:0}a{color:#17488d}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,svg [tabindex]:focus-visible{outline:3px solid #1756a9;outline-offset:3px}.skip{position:absolute;left:-999px}.skip:focus{left:.5rem;top:.5rem;z-index:5;background:white;padding:.4rem}
+.shell{max-width:1100px;margin:auto;padding-inline:clamp(.8rem,3.5vw,2rem)}.mast{background:var(--navy);color:#fff;border-bottom:5px solid var(--orange)}.brand{display:flex;align-items:center;gap:1rem;padding-block:1rem}.logo{border:1px solid #6b7280;border-radius:.5rem;padding:.35rem;color:#fff;font-weight:800;white-space:nowrap}.logo span,.eyebrow{color:#ffc19a}.eyebrow,.badge,.tag{font-size:.74rem;font-weight:850;letter-spacing:.08em}.brand strong{font-size:clamp(1.25rem,4vw,1.7rem);line-height:1.2}.sub{color:#d9e1ef}.badge{margin-left:auto;border:1px solid #a7b6d0;border-radius:5rem;padding:.25rem .7rem;color:#fff;white-space:nowrap}
+.banner{border-left:4px solid #96511e;background:#fff6e9;padding:.55rem .85rem;margin-block:1.1rem}.picker{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;font-weight:700}.hero{margin-block:.8rem 1rem;padding:clamp(1rem,3vw,1.6rem);background:var(--navy);border-radius:.75rem;color:white}.hero h1{font-size:clamp(1.55rem,6vw,2.5rem);line-height:1.15;margin:.2rem 0 .5rem}.hero ul{padding-left:1.2rem;margin:.4rem 0}.hero .std{color:#ffe0ca;font-size:.9rem}
+nav{display:flex;flex-wrap:wrap;gap:.5rem;margin-block:1rem}.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1rem}.layout.single{grid-template-columns:1fr}.card{min-width:0;background:var(--card);padding:clamp(.85rem,3vw,1.3rem);border:1px solid var(--line);border-radius:.7rem}.card h2,.card h3{line-height:1.3;margin:.2rem 0 .6rem}.card p{margin:.5rem 0 .75rem}.tag{color:#7e3514;text-transform:uppercase}.muted,small{color:var(--muted)}.compact{margin:.25rem 0;padding-left:1.2rem}
+button,select,input,textarea{font:inherit;color:inherit}button,select{background:white;border:1px solid #7a8798;border-radius:.4rem;padding:.45rem .7rem;min-height:44px}button{cursor:pointer;font-weight:700}button:hover:not(:disabled){background:#fff0e7}button:disabled{opacity:.55;cursor:not-allowed}.primary{background:var(--orange);border-color:#a95519;color:var(--navy)}nav button[aria-current=step]{background:var(--navy);border-color:var(--navy);color:white}input[type=text],input[type=number],textarea{width:100%;border-radius:.4rem;border:1px solid #7a8798;background:white;padding:.55rem;min-height:44px}textarea{min-height:7rem;resize:vertical}.choices{border:0;margin:0;padding:0;display:grid;gap:.45rem}.choices label{display:flex;align-items:center;gap:.75rem;padding:.4rem .65rem;border:1px solid var(--line);border-radius:.4rem;min-height:44px}.choices label:has(:checked){background:#ffeddf;border-color:#ab5b27}.choices input{width:1.15rem;height:1.15rem;flex:none;accent-color:#934612}.options{display:flex;flex-wrap:wrap;gap:.65rem}.bottom{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.9rem}.bottom>span{margin-left:auto}.save{font-weight:720;color:#22593b}details{margin:.7rem 0}summary{font-weight:720;cursor:pointer}.foot{border-top:1px solid var(--line);padding-block:1rem;margin-top:1rem;color:var(--muted)}
+.graph{margin:.65rem 0 0}.graph svg{display:block;width:100%;max-width:470px;margin:auto;touch-action:manipulation}.graph svg.plot{cursor:crosshair}.graph .caption{text-align:center;font-size:.86rem}.graph p{font-size:.87rem}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}.formgrid label{font-weight:700}.pointbar{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin:.55rem 0}.pointbar label{min-height:44px;display:flex;align-items:center;gap:.3rem}.readout{background:#f4f6f9;padding:.5rem;border-radius:.35rem}.readonly{background:#f0f6ed;border:1px solid #79916c;border-radius:.4rem;padding:.6rem}.key a{margin-right:.5rem}.key li{margin-bottom:.4rem}
+@media(max-width:730px){.layout,.layout.single{grid-template-columns:1fr}.badge{display:none}.bottom>span{margin-left:0;width:100%}}@media print{.mast,.banner,#picker,#nav,#bottom,#status,#refs,.foot,button,.skip{display:none!important}.hero,.card{color:#000!important;background:#fff!important;border:0}.hero .std{color:#000}.shell{padding:0;max-width:none}.layout{display:block}}
+.export-box{margin:1rem 0;padding:1rem;background:#fff7ed;border:1px solid #d69b76;border-radius:.65rem}.export-box h3{margin:0}.export-actions{display:flex;gap:.6rem;flex-wrap:wrap}.answer-preview{margin-top:.75rem;padding:1rem;border-radius:.5rem;border:1px solid #a4adbb;background:white}.answer-preview section{padding-block:.6rem;border-bottom:1px solid #ddd}.answer-preview h3{font-size:1.05rem;margin:.25rem 0}.answer-preview p{overflow-wrap:anywhere;white-space:pre-wrap}.answer-preview svg{width:100%;max-width:420px;display:block;margin:auto}.export-fallback{width:100%;box-sizing:border-box}
+@media print{body.print-answers .hero,body.print-answers #stage>.layout .card>*:not(.export-box),body.print-answers .export-box>*:not(.answer-preview),body.print-answers #stage>.layout .tag{display:none!important}body.print-answers .card,body.print-answers .export-box,body.print-answers .answer-preview{padding:0;margin:0;border:0;box-shadow:none}body.print-answers .answer-preview section{break-inside:avoid}}
+.affirmation-menu{margin:.5rem 0 1.2rem}.affirmation-menu label{display:block;margin:.5rem 0;font-weight:600}.affirmation-menu select{display:block;width:100%;max-width:100%;margin:.2rem 0 .5rem}.affirmation-menu input{display:block;font-weight:400}.affirmation-menu p{border-left:3px solid var(--orange);padding-left:.65rem}
+.shout-out{margin:1.2rem 0}.shout-out label{display:block}.shout-out select{display:block;max-width:100%;width:100%;margin-top:.3rem}.shout-recipients{display:flex;flex-wrap:wrap;gap:.4rem;margin:.5rem 0}.shout-recipients button{border-radius:1rem}.shout-out textarea{display:block;margin-top:.3rem}.shout-out input[type=search]{display:block;width:100%;margin:.3rem 0 .5rem;padding:.55rem;border:1px solid #7a8798;border-radius:.4rem;min-height:44px;font:inherit}.break-questions{margin:1rem 0}.break-questions label{display:block;margin:.6rem 0}.break-questions input{display:block;margin-top:.2rem}.in-circle #hero,.in-circle .banner{display:none}.in-circle .card{padding:clamp(.8rem,2vw,1.1rem)}.in-circle .affirmation-menu,.in-circle .shout-out,.in-circle .break-questions{margin:.35rem 0}.in-circle .shout-out textarea{min-height:3rem;height:3.3rem}</style>
+<style id="mil-source-style">
+.sources-nav{display:flex;justify-content:flex-end;margin:.5rem 0}
+.sources-nav a,.sources-return{display:inline-flex;align-items:center;min-height:44px;padding:.3rem .8rem;border:1px solid #a2a9b1;border-radius:.45rem;background:#fff;color:#17488d;font-weight:700}
+#mil-sources{display:none;scroll-margin-top:.5rem;margin-block:1rem}
+#mil-sources:target{display:block}
+#mil-sources li{margin:.35rem 0;overflow-wrap:anywhere}
+#mil-sources h3{margin-bottom:.15rem}
+@media print{.sources-nav,#mil-sources{display:none!important}}
+</style>
+<style>
+.mil-cooler{display:inline-block;margin:.25rem .35rem .5rem 0;width:8.75rem;max-width:100%;vertical-align:top}
+.mil-cooler>summary{box-sizing:border-box;display:flex;min-height:44px;align-items:center;flex-direction:column;cursor:pointer;list-style:none;padding:.18rem .3rem .35rem;line-height:1.2;border-radius:.65rem;color:#334b61;user-select:none;-webkit-tap-highlight-color:transparent}
+.mil-cooler>summary::-webkit-details-marker{display:none}
+.mil-cooler>summary:focus-visible{outline:3px solid #1756a9;outline-offset:2px}
+.mil-cooler>summary:hover{background:#f2f6f7}
+.mil-cooler svg{display:block;width:100%;height:auto;overflow:visible}
+.mil-cooler .mc-lid-up,.mil-cooler .mc-lid-down{transform-box:fill-box;transform-origin:center bottom;transition:transform .22s ease,opacity .17s ease}
+.mil-cooler .mc-lid-up{opacity:0;transform:scaleY(.45)}.mil-cooler .mc-lid-down{opacity:1}
+.mil-cooler[open] .mc-lid-up{opacity:1;transform:scaleY(1)}.mil-cooler[open] .mc-lid-down{opacity:0;transform:translateY(-3px)}
+.mil-cooler .mc-open-label,.mil-cooler[open] .mc-close-label{display:inline}.mil-cooler .mc-close-label,.mil-cooler[open] .mc-open-label{display:none}
+.mil-cooler .mc-action{font:600 .875rem/1.2 system-ui,sans-serif;text-decoration:underline;text-decoration-color:#aab9c3;text-underline-offset:.16em}
+.mil-cooler .mc-description{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.mil-cooler .mc-lid-up,.mil-cooler .mc-lid-down{transition:none}}
+</style>
+<style>
+.cooler-head{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}.cooler-head h2{flex:1;align-self:center}.cooler-holder{flex:0 1 auto}.mil-mathgraph{margin:.65rem 0;max-width:24rem}.mil-mathgraph svg{display:block;width:100%;height:auto}.mil-mathgraph figcaption{font-weight:700}.mil-mathgraph svg{cursor:crosshair}.graph-controls label{display:block;font-size:.9rem;font-weight:650}.graph-controls input[type=range]{display:block;width:100%;height:32px;margin:0;accent-color:#91481f}.graph-reading{display:block;font-size:.88rem;line-height:1.4;color:#324957;min-height:2.8em}.sources-nav{gap:.55rem;flex-wrap:wrap}.sources-nav a{line-height:1.3}.graph-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.teacher-cue{border-left:3px solid #b96326;background:#fff4e7;padding:.6rem .8rem;margin:.8rem 0}.teacher-cue p{margin:.25rem 0}.teacher-cue button{margin:.3rem .35rem .2rem 0}.writing-starter{color:#405269}.check-result:empty{display:none}.choices+button{margin-top:.75rem}.review-grid{display:grid;gap:.35rem}.review-grid>div{display:flex;align-items:center;gap:.8rem}.archive-panel{margin:.7rem 0}.target-row{display:flex}.hero h1{margin-bottom:.2rem}.sources-nav{margin:.2rem 0}#mil-print-report{display:none}
+@media(max-width:580px){.graph-pair{grid-template-columns:1fr}.cooler-head{gap:.3rem}.cooler-head h2{font-size:1.2rem}.cooler-holder .mil-cooler{width:5.65rem}}
+@media print{body.printing-report>*:not(#mil-print-report){display:none!important}body.printing-report>#mil-print-report{display:block!important}#mil-print-report section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<a class="skip" href="#stage">Skip to current section</a>
+<header class="mast"><div class="shell brand"><div class="logo" aria-hidden="true">M<span>/</span>L</div><div><div class="eyebrow">ALGEBRA I · FUNCTIONS</div><strong>Math Is a Language</strong><div class="sub">Algebra I · Student workshop</div></div><span class="badge">STUDENT PRACTICE</span></div></header>
+<main class="shell">
+<aside class="banner"><strong>Saved on this device.</strong> After you finish, use Review to export your answers and turn them in. </aside>
+<div id="picker"></div>
+<nav class="sources-nav" aria-label="Lesson resources"><a href="downloads/Lesson_10_Offline.html" download="Lesson_10_Offline.html">Download offline lesson</a><a href="#mil-sources">Sources</a></nav>
+<section id="mil-sources" class="card" aria-labelledby="mil-sources-title">
+  <div class="eyebrow">MATH IS A LANGUAGE · REFERENCES</div>
+  <h2 id="mil-sources-title">Sources &amp; References</h2>
+  <p>The lesson sequence and learning goals follow Illustrative Mathematics. The practice questions in Math Is a Language are original and CAPE-style, not official test items. Reference links need internet; this lesson still works offline.</p>
+  <h3>Curriculum</h3>
+  <p><a href="https://im.kendallhunt.com/HS/students/1/4/index.html" target="_blank" rel="noopener noreferrer">Kendall Hunt Illustrative Mathematics: Algebra I, Unit 4 (Functions)</a></p>
+  <ul><li><a href="https://im.kendallhunt.com/HS/teachers/1/4/10/index.html" target="_blank" rel="noopener noreferrer">Lesson 10: Domain and Range (Part 1)</a></li><li><a href="https://openstax.org/books/algebra-1/pages/4-12-5-using-functions-to-answer-real-world-questions" target="_blank" rel="noopener noreferrer">Community service cool-down reference</a></li></ul>
+  <h3>Assessment and practice tools</h3>
+  <ul><li><a href="https://osse.dc.gov/dccape" target="_blank" rel="noopener noreferrer">OSSE: About DC CAPE</a></li><li><a href="https://dc.mypearsonsupport.com/practice-tests.html" target="_blank" rel="noopener noreferrer">DC CAPE: Official practice tests and tutorials</a></li></ul>
+  <a class="sources-return" href="#hero">Back to the lesson</a>
+</section>
+<section id="hero" aria-labelledby="title"></section>
+<nav id="nav" aria-label="Lesson stages"></nav>
+<section id="stage" aria-label="Current stage" tabindex="-1"></section>
+<aside id="bottom" class="bottom" aria-label="Lesson navigation"></aside>
+<p id="status" role="status" aria-live="polite"></p>
+
+</main>
+<footer class="shell foot">Math Is a Language · Local practice · Original practice, not official DC CAPE items</footer>
+<template id="cooler-template">
+<details class="mil-cooler" open>
+  <summary>
+    <svg viewBox="0 0 208 137" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="105" cy="127" rx="76" ry="4.7" fill="#e2e9e9"/>
+      <g class="mc-lid-up">
+        <path d="M33 48 27 17Q26 11 33 10L165 5Q174 5 176 13L184 44 177 52Z" fill="#587786" stroke="#253d4c" stroke-width="2.7"/>
+        <path d="M33 46 29 18Q28 14 34 13L164 9Q171 9 172 14L179 44Z" fill="#e2ebeb" stroke="#a6bbc1" stroke-width="2"/>
+        <path d="m39 39-2-18 125-4 5 19Z" fill="#b9ced2" stroke="#829fa9" stroke-width="1.65"/>
+        <path d="m44 35-1-10 114-4 3 10" stroke="#e1ebea" stroke-width="2.1"/>
+        <path d="m46 25 110-4" stroke="#9db7bf" stroke-width="1.3"/>
+        <path d="m56 47 15-1m73-2 15-1" stroke="#253d4c" stroke-width="4"/>
+      </g>
+      <path d="m181 72 9-1q3 0 3 4v18q0 5-5 6l-10 2-1-6 9-2V78l-5 1Z" fill="#879eaa" stroke="#2c4757" stroke-width="2.2"/>
+      <path d="M20 76 181 70l-5 43q-.6 7-8 8l-13 3-119 3q-9 0-10-8Z" fill="#27465a" stroke="#223b4b" stroke-width="2.8"/>
+      <path d="m160 78 21-9-5 44q-1 7-8 8l-13 3Z" fill="#1c3446" stroke="#263f50" stroke-width="1.3"/>
+      <path d="m29 88 125-3-3 30q-.3 4-5 4l-108 3q-6 0-6-5Z" fill="#385b6d" stroke="#527484" stroke-width="1.5"/>
+      <path d="m36 112 103-3m-101 7 100-3" stroke="#57798a" stroke-width="1.2"/>
+      <path d="m166 92 9-3m-10 10 9-3m-10 10 9-3" stroke="#3e5d6d" stroke-width="1.6"/>
+      <path d="m26 80 133-4 22-7-1 6-20 8-133 4Z" fill="#ed975a"/>
+      <path d="m33 46 142-4q5 0 7 5l5 21q1 5-4 7l-21 8q-3 1-7 1L26 87q-9 0-10-6l-1-3q-1-3 1-7l11-21q2-4 6-4Z" fill="#e5efef" stroke="#294250" stroke-width="2.5"/>
+      <path d="m35 50 137-4q4 0 5 3l5 17q1 3-3 4l-18 7q-3 1-6 1L28 81q-6 0-5-4l9-23q1-3 3-4Z" fill="#93b2bb" stroke="#70939f" stroke-width="1.7"/>
+      <path d="m34 52 137-4 6 16-19 8-130 4Z" fill="#b9cfd2"/>
+      <g class="mc-tray" fill="#698a95" stroke="#d8e7e6" stroke-width="1.75">
+        <ellipse cx="50" cy="57.8" rx="11.1" ry="4.2"/><ellipse cx="85.5" cy="56.8" rx="11.1" ry="4.2"/><ellipse cx="121" cy="55.8" rx="11.1" ry="4.2"/><ellipse cx="156.5" cy="54.8" rx="11.1" ry="4.2"/>
+        <ellipse cx="46" cy="69.3" rx="12.1" ry="4.7"/><ellipse cx="82.5" cy="68.3" rx="12.1" ry="4.7"/><ellipse cx="119" cy="67.3" rx="12.1" ry="4.7"/><ellipse cx="155.5" cy="66.3" rx="12.1" ry="4.7"/>
+      </g>
+      <g class="mc-lid-down">
+        <path d="m32 44 143-4q7 0 9 7l6 20q1 6-6 8l-21 8-136 4q-12 0-13-8l-1-4q0-3 2-7l12-20q2-4 5-4Z" fill="#93aeba" stroke="#284451" stroke-width="2.5"/>
+        <path d="m34 44 140-3q5 0 7 5l5 18q1 3-4 5l-22 8-134 4q-10 0-9-7l12-26q2-4 5-4Z" fill="#e2ebeb" stroke="#9eb6bd" stroke-width="1.8"/>
+        <path d="m40 49 127-3 6 15-18 7-123 4Z" fill="#c7d7d9" stroke="#acbfc4" stroke-width="1.3"/>
+        <path d="m62 58 61-1" stroke="#99b0b8" stroke-width="4"/>
+        <path d="m61 56 62-1" stroke="#f1f4ef" stroke-width="2"/>
+      </g>
+      <path d="m73 82 17-.5-1 11q0 3-4 3l-6 .2q-5 .1-5-3Z" fill="#ff9651" stroke="#263f4d" stroke-width="1.7"/>
+      <path d="m78 87 7-.2" stroke="#b75d32" stroke-width="1.8"/>
+      <g stroke="#c8dee3" stroke-width="1.45">
+        <path d="M127 92v13m-5.6-9.7 11.2 6.5m-11.2 0 11.2-6.5M125 93.5l2 2 2-2m-4 10 2-2 2 2"/>
+      </g>
+    </svg>
+    <span class="mc-action"><span class="mc-open-label">Open cooler</span><span class="mc-close-label">Close cooler</span></span>
+    <span class="mc-close-label mc-description">Bottle tray with eight spaces in two rows of four.</span>
+  </summary>
+</details>
+</template>
+<template id="sticker-template"><figure class="sticker-ruler" style="margin:.6rem 0;max-width:24rem">
+  <svg viewBox="0 0 320 254" role="img" aria-label="Example square sticker. Its top edge lines up with 0 and the halfway mark between 3 and 4 inches on a ruler." style="display:block;width:100%;max-height:14rem">
+    <g fill="#101827" font-family="system-ui,sans-serif" font-size="12" text-anchor="middle">
+      <text x="42" y="18">0</text><text x="97" y="18">1</text><text x="152" y="18">2</text><text x="207" y="18">3</text><text x="262" y="18">4</text>
+    </g>
+    <path d="M42 22v15h220V22 M69.5 29v8 M97 22v15 M124.5 29v8 M152 22v15 M179.5 29v8 M207 22v15 M234.5 29v8" fill="none" stroke="#41516b" stroke-width="2"/>
+    <text x="274" y="33" font-size="11" fill="#41516b">in.</text>
+    <path d="M42 49V38 M234.5 49V38" stroke="#963d12" stroke-dasharray="2 2"/>
+    <svg x="42" y="49" width="192.5" height="192.5" viewBox="0 0 192.5 192.5" overflow="hidden">
+      <rect x="1" y="1" width="190.5" height="190.5" rx="7" fill="#182947" stroke="#101827" stroke-width="2"/>
+      <path d="M9 15V9h6 M177.5 9h6v6" fill="none" stroke="#ffad77" stroke-width="2"/>
+      <text x="96.25" y="98" text-anchor="middle" fill="#ffe8c8" font-family="serif" font-size="42">♞</text>
+      <text x="96.25" y="127" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-weight="700" font-size="13" letter-spacing="1">CHESS CLUB</text>
+    </svg>
+  </svg>
+</figure>
+</template>
+<script>
+const academic={"targets":["I can decide which numbers make sense as inputs and outputs and explain why.","I can describe the full domain and range and show how they appear on a graph."],"standard":"HSF-IF.B.5 · Relate the domain of a function to its graph and to the situation it describes.","notes":["For an eight-bottle cooler, the possible bottle counts are 0, 1, 2, 3, 4, 5, 6, 7, and 8. When the bottle count is the input, these nine counts form the domain.","Domain means every input that makes sense. Range means every output those inputs can produce.","Ask what each number measures. You can stop a timer halfway through a minute. A head count increases by one person at a time.","In one hour of practice, minutes elapsed m and seconds elapsed S satisfy S(m) = 60m. The domain is every time from 0 through 60 minutes. The range is every time from 0 through 3,600 seconds.","On a graph, look along the horizontal axis for possible inputs and along the vertical axis for possible outputs. Check where the graph actually has points."],"sections":[{"name":"Opener","items":[{"id":"o0","kind":"choice","context":"","prompt":"Notice: A cooler holds up to 8 unopened water bottles. Which count can go in a model for the number of bottles in the cooler?","choices":["−1","3","3.5"],"answer":"3","hint":"Can a count of unopened bottles be a fraction?"},{"id":"o1","kind":"text","context":"A cooler holds up to 8 unopened water bottles. The input is the number of bottles inside.","prompt":"Explain: Why is 0 a possible input but 8.5 is not?","starter":"In this cooler, 0 would mean ___. A count of 8.5 would mean ___.","hint":"Describe what each input would mean."},{"id":"o2","kind":"choice","context":"For the first 4 minutes at practice, a student records the number of unopened bottles in the cooler. The input is elapsed minutes. The output counts bottles.","prompt":"Which quantity could equal 3.5?","choices":["Minutes only","Bottles only","Both","Neither"],"answer":"Minutes only","hint":"Think about a stopwatch reading and a count of unopened bottles."}]},{"name":"Possible inputs","items":[{"id":"a1","kind":"multi","context":"The chess club is making a square sticker to print. Its side length s is measured in inches. Its area is A(s) = s² square inches.","prompt":"Which cards could show the length of one side of a square sticker you can print? Select every length that works.","choices":["−300","−2","0","0.5","3.5","4","7","8","9"],"answer":["0.5","3.5","4","7","8","9"],"hint":"Try imagining the length on a ruler."},{"id":"a1w","kind":"text","context":"The chess club is making a square sticker to print. Its side length s is measured in inches. Its area is A(s) = s² square inches.","prompt":"Choose one card. Explain how you decided whether its number could be the length of one edge of the square sticker.","starter":"I chose ___. On a ruler, that would mean ___, so ___.","hint":"Picture one edge lined up with a ruler."},{"id":"a2","kind":"multi","context":"Up and Up runs a chess workshop when 4 through 8 players sign up. Each player pays $6. R(n) = 6n gives the total dollars collected from n players.","prompt":"Select every card that could be a number of players.","choices":["−300","−2","0","0.5","3.5","4","7","8","9"],"answer":["4","7","8"],"hint":"Check both the head count and the workshop limits."},{"id":"a3","kind":"multi","context":"In a science lab, K(c) = c + 273.15 converts a Celsius temperature to kelvins. The model starts at absolute zero, −273.15 °C, and extends upward.","prompt":"Select every card that could be a Celsius input.","choices":["−300","−2","0","0.5","3.5","4","7","8","9"],"answer":["−2","0","0.5","3.5","4","7","8","9"],"hint":"Locate each card relative to the lowest temperature in the model."}]},{"name":"Possible outputs","items":[{"id":"b1","kind":"text","context":"The chess club is making a square sticker to print. Its side length s is measured in inches. Its area is A(s) = s² square inches.","prompt":"Give three possible (side length, area) pairs. Explain how you checked them.","starter":"One possible pair is ___. I checked my pairs by ___.","hint":"Pick three allowed lengths and square each one.","graph":"square"},{"id":"b2","kind":"choice","context":"The chess club is making a square sticker to print. Its side length s is measured in inches. Its area is A(s) = s² square inches.","prompt":"Which statement describes every possible sticker area?","choices":["Only whole numbers of square inches","Every area from 0 through 36 square inches only","Any positive number of square inches","Any nonnegative number of square inches, including 0"],"answer":"Any positive number of square inches","hint":"Could a printed square be smaller than one square inch? Could it have no area at all?","graph":"square"},{"id":"b3","kind":"text","context":"Up and Up runs a chess workshop when 4 through 8 players sign up. Each player pays $6. R(n) = 6n gives the total dollars collected from n players.","prompt":"Could the workshop collect $30? Could it collect $39? Explain both decisions.","starter":"For $30, the number of players would be ___. For $39, it would be ___.","hint":"Find the number of players each amount would require."},{"id":"b4","kind":"choice","context":"Up and Up runs a chess workshop when 4 through 8 players sign up. Each player pays $6. R(n) = 6n gives the total dollars collected from n players.","prompt":"Which graph shows exactly the possible (players, dollars) pairs, and why?","choices":["Graph A, because a connected segment shows every possible group size","Graph B, because each separate point represents a whole number of players","Graph A, because dollar amounts always change continuously","Graph B, because only the first and last groups can attend"],"answer":"Graph B, because each separate point represents a whole number of players","hint":"Check what each graph shows between two neighboring player counts.","graph":"camp"},{"id":"b5","kind":"multi","context":"Up and Up runs a chess workshop when 4 through 8 players sign up. Each player pays $6. R(n) = 6n gives the total dollars collected from n players.","prompt":"Select every possible total from the list to give the complete range.","choices":["$18","$24","$25","$30","$36","$39","$42","$48","$54"],"answer":["$24","$30","$36","$42","$48"],"hint":"Multiply the fee by each allowed player count."}]},{"name":"Exit ticket","items":[{"id":"e1","kind":"text","context":"At Ron Brown, a sponsor gives $4 to the team fund for each chess club member who volunteers at a neighborhood cleanup. The roster has 10 members. D(n) = 4n gives the donation in dollars when n members volunteer.","prompt":"Could 6 be an input? Explain what 6 would mean here.","starter":"An input of 6 would mean ___. The roster tells me ___.","hint":"What quantity does n count?"},{"id":"e2","kind":"text","context":"At Ron Brown, a sponsor gives $4 to the team fund for each chess club member who volunteers at a neighborhood cleanup. The roster has 10 members. D(n) = 4n gives the donation in dollars when n members volunteer.","prompt":"Could $22 be an output? Give evidence for your decision.","starter":"To earn $22 the club would need ___. That means ___.","hint":"What donations are possible for five or six volunteers?"},{"id":"e3","kind":"text","context":"At Ron Brown, a sponsor gives $4 to the team fund for each chess club member who volunteers at a neighborhood cleanup. The roster has 10 members. D(n) = 4n gives the donation in dollars when n members volunteer.","prompt":"Describe the entire domain and range. Give units and explain how the two sets fit together.","starter":"The possible inputs are ___. For each input, the donation is ___.","hint":"Include the no-volunteer outcome as well as the whole roster."}]}],"sources":[{"title":"Illustrative Mathematics, Algebra 1, Unit 4, Lesson 10 · Domain and Range (Part 1)","url":"https://im.kendallhunt.com/HS/teachers/1/4/10/index.html"},{"title":"OpenStax Algebra 1 · Community service cool-down","url":"https://openstax.org/books/algebra-1/pages/4-12-5-using-functions-to-answer-real-world-questions"}]};
+const lessonVersion="L10-e023b9e0f0d6";
+const lessons=[{"id":"lesson-10","n":10,"title":"Domain and Range (Part 1)","breakPrompts":{"food":"What was your favorite thing to eat?","time":"What did you spend the most time doing?","people":"Name two people you spent time with.","fun":"What was the most fun thing you did?"}}];
+const previousItems=[{"id":"o0","label":"Opener 1","q":{"prompt":"Notice: A cooler holds up to 8 unopened water bottles. Which count can go in a model for the number of bottles in the cooler?","kind":"choice"}},{"id":"o1","label":"Opener 2","q":{"prompt":"Explain: Why is 0 a possible input but 8.5 is not?","kind":"text"}},{"id":"q0","label":"A1","q":{"prompt":"Which is the entire domain of W?","kind":"choice","context":"The Up and Up Chess Table has room for 6 new players. Each new sign-up gets 2 wristband strips. Before anyone signs up, 12 strips are unused. W(n) is the number of strips left after n sign-ups."}},{"id":"q1","label":"A2","q":{"prompt":"Select all the listed values that W(n) can produce.","followUp":"Write the complete domain and range. List all seven possible strip counts, and label both the inputs and outputs with units.","kind":"multi","context":"The Up and Up Chess Table has room for 6 new players. Each new sign-up gets 2 wristband strips. Before anyone signs up, 12 strips are unused. W(n) is the number of strips left after n sign-ups."}},{"id":"q2","label":"A3","q":{"prompt":"Enter W(4).","kind":"short","context":"The Up and Up Chess Table has room for 6 new players. Each new sign-up gets 2 wristband strips. Before anyone signs up, 12 strips are unused. W(n) is the number of strips left after n sign-ups."}},{"id":"q3","label":"A4","q":{"prompt":"A club member claims W(2.5) = 7. The computation 12 − 2(2.5) does equal 7. Explain why this does not describe an allowed input or output.","kind":"text","context":"The Up and Up Chess Table has room for 6 new players. Each new sign-up gets 2 wristband strips. Before anyone signs up, 12 strips are unused. W(n) is the number of strips left after n sign-ups."}},{"id":"q4","label":"B1","q":{"prompt":"What is the range of the amount of water added, in liters?","kind":"choice","context":"A refill station starts with 0 liters added. It adds exactly 2 liters per minute for any measured time from 0 through 6 minutes."}},{"id":"q5","label":"B2","q":{"prompt":"Plot every possible (groups, clipboards left) pair. Do not connect the points.","kind":"plot","context":"A supply cart starts with 8 clipboards. It lends 2 clipboards to each group and can serve 0 through 4 groups."}},{"id":"e","label":"Exit ticket","q":{"prompt":"A copier starts at 0 flyers before any orders. It prints 3 flyers per order and can take 0 through 4 orders. Describe the domain and range, with units.","kind":"text"}}];
+const previousAligned={"version":"L10-567e55be5a10","items":[{"id":"o0","label":"O1","q":{"prompt":"Notice: A cooler holds up to 8 unopened water bottles. Which count can go in a model for the number of bottles in the cooler?","context":"","kind":"choice"}},{"id":"o1","label":"O2","q":{"prompt":"Explain: Why is 0 a possible input but 8.5 is not?","context":"A cooler holds up to 8 unopened water bottles. The input is the number of bottles inside.","kind":"text"}},{"id":"o2","label":"O3","q":{"prompt":"Which quantity could equal 3.5?","context":"For the first 4 minutes at practice, a student records the number of unopened bottles in the cooler. The input is elapsed minutes. The output counts bottles.","kind":"choice"}},{"id":"a1","label":"A1","q":{"prompt":"Select every card that could be a side length.","context":"The chess club is designing a square sticker. Its side length s is measured in inches and its area is A(s) = s² square inches. The design tool allows any nonnegative side length, including 0 for a design shrunk to a point.","kind":"multi"}},{"id":"a1w","label":"A1W","q":{"prompt":"Choose one card. Explain how you decided whether its number could be the length of one edge of the square sticker.","context":"The chess club is designing a square sticker. Its side length s is measured in inches and its area is A(s) = s² square inches. The design tool allows any nonnegative side length, including 0 for a design shrunk to a point.","kind":"text"}},{"id":"a2","label":"A2","q":{"prompt":"Select every card that could be a number of players.","context":"Up and Up runs a chess workshop when 4 through 8 players sign up. Each player pays $6. R(n) = 6n gives the total dollars collected from n players.","kind":"multi"}},{"id":"a3","label":"A3","q":{"prompt":"Select every card that could be a Celsius input.","context":"In a science lab, K(c) = c + 273.15 converts a Celsius temperature to kelvins. The model starts at absolute zero, −273.15 °C, and extends upward.","kind":"multi"}},{"id":"b1","label":"B1","q":{"prompt":"Give three possible (side length, area) pairs. Explain how you checked them.","context":"The chess club is designing a square sticker. Its side length s is measured in inches and its area is A(s) = s² square inches. The design tool allows any nonnegative side length, including 0 for a design shrunk to a point.","kind":"text"}},{"id":"b2","label":"B2","q":{"prompt":"Which statement describes every possible sticker area?","context":"The chess club is designing a square sticker. Its side length s is measured in inches and its area is A(s) = s² square inches. The design tool allows any nonnegative side length, including 0 for a design shrunk to a point.","kind":"choice"}},{"id":"b3","label":"B3","q":{"prompt":"Could the workshop collect $30? Could it collect $39? Explain both decisions.","context":"Up and Up runs a chess workshop when 4 through 8 players sign up. Each player pays $6. R(n) = 6n gives the total dollars collected from n players.","kind":"text"}},{"id":"b4","label":"B4","q":{"prompt":"Which graph shows exactly the possible (players, dollars) pairs, and why?","context":"Up and Up runs a chess workshop when 4 through 8 players sign up. Each player pays $6. R(n) = 6n gives the total dollars collected from n players.","kind":"choice"}},{"id":"b5","label":"B5","q":{"prompt":"Select every possible total from the list to give the complete range.","context":"Up and Up runs a chess workshop when 4 through 8 players sign up. Each player pays $6. R(n) = 6n gives the total dollars collected from n players.","kind":"multi"}},{"id":"e1","label":"E1","q":{"prompt":"Could 6 be an input? Explain what 6 would mean here.","context":"At Ron Brown, a sponsor gives $4 to the team fund for each chess club member who volunteers at a neighborhood cleanup. The roster has 10 members. D(n) = 4n gives the donation in dollars when n members volunteer.","kind":"text"}},{"id":"e2","label":"E2","q":{"prompt":"Could $22 be an output? Give evidence for your decision.","context":"At Ron Brown, a sponsor gives $4 to the team fund for each chess club member who volunteers at a neighborhood cleanup. The roster has 10 members. D(n) = 4n gives the donation in dollars when n members volunteer.","kind":"text"}},{"id":"e3","label":"E3","q":{"prompt":"Describe the entire domain and range. Give units and explain how the two sets fit together.","context":"At Ron Brown, a sponsor gives $4 to the team fund for each chess club member who volunteers at a neighborhood cleanup. The roster has 10 members. D(n) = 4n gives the donation in dollars when n members volunteer.","kind":"text"}}]};
+const stages=["Community Circle","Opener","Today’s Targets","Notes / Guide","Classwork","Exit Ticket","Review"];
+const token=s=>String(s??'').normalize('NFKC').replace(/[−–]/g,'-').trim().toLowerCase();
+const has=v=>Array.isArray(v)?v.length>0:token(v)!=='';
+function localRead(storage,key){
+ try {let raw=storage.getItem(key);return {value:raw?JSON.parse(raw):null,ok:true}}catch{return {value:null,ok:false}}
+}
+function localSave(storage,key,value){
+ try{storage.setItem(key,JSON.stringify(value));return true}catch{return false}
+}
+const $=s=>document.querySelector(s);
+const svgNS='http://www.w3.org/2000/svg';
+const stage=$('#stage'), status=$('#status');
+const featured=new URLSearchParams(location.search).get('lesson');
+const make=(tag,s,cls)=>{const p=document.createElement(tag);if(s!=null)p.textContent=s;if(cls)p.className=cls;return p;};
+const btn=(s,callback,cls)=>{let b=make('button',s,cls);b.type='button';b.addEventListener('click',callback);return b;};
+const link=(name,href)=>Object.assign(make('a',name),{href});
+const list=(arr,tag='ul')=>{let el=make(tag,null,'compact');arr.forEach(x=>el.append(make('li',x)));return el;};
+const fresh=()=>({where:0,step:0,answers:{},circle:{},targetChecks:[],understood:false,submitted:null});
+const lesson=lessons[0];
+const stageItems=[null,academic.sections[0].items,null,null,[...academic.sections[1].items,...academic.sections[2].items],academic.sections[3].items,null];
+const allItems=()=>stageItems.flatMap(section=>section||[]);
+const itemLabel=q=>q.id[0]==='o'?'O'+(Number(q.id.slice(1))+1):q.id.toUpperCase();
+const isWritten=q=>q.kind==='text';
+const keyForOld='math-language-local-student/v1/'+lesson.id;
+const keyForNew='math-language-local-student/'+lessonVersion+'/'+lesson.id;
+let state,storage,persisted=false,scaffold=false,archives=[];
+try{storage=window.localStorage}catch{storage=null}
+function load(){
+ const read=localRead(storage,keyForNew),saved=read.value;
+ archives=[
+  {name:'Earlier print-and-chess lesson',key:keyForOld,items:previousItems},
+  {name:'Digital-design sticker lesson · '+previousAligned.version,key:'math-language-local-student/'+previousAligned.version+'/'+lesson.id,items:previousAligned.items}
+ ].map(def=>({...def,attempt:localRead(storage,def.key).value})).filter(archive=>archiveRows(archive).some(r=>r.answer));
+ state=saved&&typeof saved==='object'&&!Array.isArray(saved)?{...fresh(),...saved}:fresh();
+ state.answers=state.answers&&typeof state.answers==='object'&&!Array.isArray(state.answers)?state.answers:{};
+ state.circle=state.circle&&typeof state.circle==='object'&&!Array.isArray(state.circle)?state.circle:{};
+ state.targetChecks=academic.targets.map((_,i)=>state.targetChecks?.[i]===true);
+ state.understood=state.understood===true&&state.targetChecks.every(Boolean);
+ if(!Number.isInteger(state.where)||state.where<0||state.where>=stages.length)state.where=0;
+ if(state.where>2&&!state.understood)state.where=2;
+ if(!Number.isInteger(state.step)||state.step<0||state.step>=count(state.where))state.step=0;
+ persisted=read.ok;
+}
+function persist(message){
+ persisted=localSave(storage,keyForNew,state);
+ status.textContent=persisted?(message||'Draft saved on this device.'):'Browser storage is unavailable. Export your responses before closing this page.';
+ status.className=persisted?'save':'';
+}
+function count(s){return s===0?3+Object.keys(lesson.breakPrompts).length:stageItems[s]?.length||1}
+function jump(where,step=0){
+ if(where>2&&!state.understood){where=2;step=0}
+ state.where=where;state.step=step;persist();renderStage();stage.focus();stage.scrollIntoView({block:'nearest'});
+}
+function move(dir){
+ const next=state.step+dir;
+ if(next>=0&&next<count(state.where)){jump(state.where,next);return}
+ const nextStage=state.where+dir;
+ if(nextStage>=0&&nextStage<stages.length)jump(nextStage,dir<0?count(nextStage)-1:0);
+}
+function openItem(id){
+ for(const [s,items] of stageItems.entries()){
+  const i=items?.findIndex(q=>q.id===id)??-1;
+  if(i>=0){jump(s,i);return}
+ }
+}
+function field(title,initial,oninput,opts={}){
+ const label=make('label',title);if(opts.className)label.className=opts.className;
+ const input=make(opts.long?'textarea':'input');
+ if(!opts.long)input.type=opts.type||'text';
+ if(opts.min!=null)input.min=opts.min;
+ if(opts.max!=null)input.max=opts.max;
+ if(opts.mode)input.inputMode=opts.mode;
+ input.value=initial??'';input.maxLength=1200;input.disabled=Boolean(opts.disabled);
+ input.addEventListener('input',()=>oninput(input.value));
+ label.append(input);return {label,input};
+}
+function choices(title,labels,value,multiple,oninput,disabled=false){
+ const fieldset=make('fieldset',null,'choices'),legend=make('legend',title,'muted');
+ fieldset.append(legend);
+ for(const v of labels){
+   const label=make('label'),el=make('input');
+   el.type=multiple?'checkbox':'radio';el.name='response';el.value=v;el.disabled=disabled;
+   el.checked=multiple?Array.isArray(value)&&value.includes(v):value===v;
+   el.addEventListener('change',()=>{
+      if(multiple)oninput([...fieldset.querySelectorAll('input:checked')].map(x=>x.value));
+      else oninput(el.value);
+   });
+   label.append(el,document.createTextNode(v));fieldset.append(label);
+ }
+ return fieldset;
+}
+const dailyAffirmations = {
+  "Monday": [
+    ["be the best version of myself.", "make myself and my family proud.", "listen, share my ideas, and ask questions."],
+    ["accomplish what I put my mind to.", "reach my goals one step at a time.", "make my ancestors proud."],
+    ["ask a question when I get stuck.", "make time for each class assignment.", "tell someone why I appreciate them."]
+  ],
+  "Tuesday": [
+    ["take one step toward the future I want.", "give someone a genuine compliment.", "make room for a classmate to speak."],
+    ["be the first in my family to try something new.", "explain my thinking in my own words.", "learn from a mistake."],
+    ["thank someone who helped me.", "offer help to a classmate.", "start an assignment I’ve been putting off."]
+  ],
+  "Wednesday": [
+    ["speak to myself with respect.", "follow through on a promise I made.", "listen closely when someone shares an idea."],
+    ["choose a goal that matters to me.", "bring my own ideas to the table.", "try a new way when my first idea stalls."],
+    ["give someone credit for a good idea.", "ask for the help I need.", "recognize one thing I’m proud of."]
+  ],
+  "Thursday": [
+    ["honor the people who paved the way for me.", "practice a skill I want to build.", "give myself time to figure things out."],
+    ["lead by the example I set.", "become someone my younger self looks up to.", "change my mind when I learn something new."],
+    ["check in on someone.", "share one strategy that helped me.", "finish one thing I started."]
+  ],
+  "Friday": [
+    ["carry what I learned into next week.", "celebrate someone else’s success.", "own the choices I make."],
+    ["name a way I’ve grown this week.", "turn a big goal into a small next step.", "be proud of progress others might not see."],
+    ["thank someone who believed in me.", "recognize an effort that paid off.", "choose one goal for next week."]
+  ]
+};
+const affirmationStems = ['I will', 'I can', 'Today I will'];
+const schoolCalendar = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'America/New_York', weekday: 'long', year: 'numeric', month: '2-digit', day: '2-digit'
+});
+function schoolDay(date = new Date()) {
+  const parts = Object.fromEntries(schoolCalendar.formatToParts(date).map(part => [part.type, part.value]));
+  const menu = {Saturday: 'Friday', Sunday: 'Monday'}[parts.weekday] || parts.weekday;
+  return {key: [parts.year, parts.month, parts.day].join('-'), menu};
+}
+
+function affirmationMenu() {
+  const day = schoolDay();
+  const circle = state.circle;
+  if (!circle.dailyAffirmations) {
+    circle.dailyAffirmations = {};
+    if (circle.affirmationMode === 'custom' || (circle.affirmation && circle.affirmation !== 'Choose one')) {
+      circle.dailyAffirmations[day.key] = {
+        mode: circle.affirmationMode || 'preset',
+        text: circle.affirmation || '',
+        starter: circle.affirmationStarter || '',
+        ending: circle.affirmationEnding || ''
+      };
+      persist();
+    }
+  }
+  const draft = circle.dailyAffirmations[day.key] || {mode: 'custom', text: '', starter: '', ending: ''};
+  const save = () => { circle.dailyAffirmations[day.key] = draft; persist(); };
+  const section = make('div', null, 'affirmation-menu');
+  section.dataset.day = day.key;
+  const label = make('label', day.menu + ' affirmation');
+  const pick = make('select');
+  pick.append(new Option('Write my own', 'custom'));
+  const groups = dailyAffirmations[day.menu];
+  groups.forEach((endings, index) => {
+    const stem = affirmationStems[index];
+    const group = make('optgroup');
+    group.label = stem + '…';
+    endings.forEach(ending => {
+      const sentence = stem + ' ' + ending;
+      group.append(new Option(sentence, sentence));
+    });
+    pick.append(group);
+  });
+  if (draft.mode === 'preset' && draft.text) {
+    if (![...pick.options].some(option => option.value === draft.text)) {
+      const previous = make('optgroup');
+      previous.label = 'Previously saved';
+      previous.append(new Option(draft.text, draft.text));
+      pick.append(previous);
+    }
+    pick.value = draft.text;
+  }
+  label.append(pick);
+  const custom = make('div');
+  const starterLabel = make('label', 'Choose a sentence starter');
+  const starter = make('select');
+  [...affirmationStems, 'I am'].forEach(stem => starter.append(new Option(stem + '…', stem)));
+  starter.value = draft.starter || 'I will';
+  starterLabel.append(starter);
+  const ending = field('Finish your starter. (Keep it short, one to five words.)', draft.ending, saveCustom);
+  function saveCustom() {
+    draft.mode = 'custom';
+    draft.starter = starter.value;
+    draft.ending = ending.input.value;
+    draft.text = draft.ending.trim() ? draft.starter + ' ' + draft.ending.trim() : '';
+    save();
+  }
+  starter.onchange = saveCustom;
+  custom.append(starterLabel, ending.label);
+  const preview = make('p', draft.mode === 'preset' ? draft.text : '');
+  preview.setAttribute('aria-live', 'polite');
+  custom.hidden = pick.value !== 'custom';
+  preview.hidden = !custom.hidden;
+  pick.onchange = () => {
+    custom.hidden = pick.value !== 'custom';
+    preview.hidden = !custom.hidden;
+    if (custom.hidden) {
+      draft.mode = 'preset';
+      draft.text = pick.value;
+      preview.textContent = draft.text;
+      save();
+    } else {
+      saveCustom();
+      starter.focus();
+    }
+  };
+  section.append(label, custom, preview);
+  return section;
+}
+
+const shoutOutRoster = {"School community":["A classmate","A teammate","My group","My whole class","A teacher","A school staff member"]};
+
+function shoutOutMenu() {
+  const key = schoolDay().key;
+  const circle = state.circle;
+  if (!circle.dailyShoutOuts) {
+    circle.dailyShoutOuts = {};
+    if (typeof circle.shout === 'string' && circle.shout) {
+      circle.dailyShoutOuts[key] = {recipients: [], note: circle.shout};
+      persist();
+    }
+  }
+  const draft = circle.dailyShoutOuts[key] || {recipients: [], note: ''};
+  const save = () => { circle.dailyShoutOuts[key] = draft; persist(); };
+  const section = make('section', null, 'shout-out');
+  const heading = make('h3', 'Shout-outs (optional)');
+  const label = make('label', 'Who would you like to shout out?');
+  const select = make('select');
+  const searchLabel = make('label', 'Search groups (optional)');
+  const search = make('input');
+  search.type = 'search';
+  search.placeholder = 'Type a group or role';
+  searchLabel.append(search);
+  function filterNames() {
+    const query = search.value.trim().toLocaleLowerCase();
+    select.replaceChildren(new Option('Choose a person or group', ''));
+    for (const [groupName, names] of Object.entries(shoutOutRoster)) {
+      const group = make('optgroup');
+      group.label = groupName;
+      for (const name of names) {
+        const searchableName = name;
+        if (!searchableName.toLocaleLowerCase().includes(query)) continue;
+        const option = new Option(name, name);
+        option.disabled = draft.recipients.includes(name);
+        group.append(option);
+      }
+      if (group.children.length) select.append(group);
+    }
+    if (select.options.length === 1) {
+      select.options[0].textContent = 'No matching groups';
+    }
+  }
+  search.addEventListener('input', filterNames);
+  filterNames();
+  label.append(select);
+  const selected = make('div', null, 'shout-recipients');
+  selected.setAttribute('aria-live', 'polite');
+  function showRecipients() {
+    selected.replaceChildren();
+    for (const name of draft.recipients) {
+      const remove = btn(name + ' ×', () => {
+        draft.recipients = draft.recipients.filter(item => item !== name);
+        save();
+        showRecipients();
+        select.focus();
+      });
+      remove.setAttribute('aria-label', 'Remove ' + name);
+      selected.append(remove);
+    }
+    for (const option of select.options) option.disabled = draft.recipients.includes(option.value);
+    select.value = '';
+  }
+  select.onchange = () => {
+    const name = select.value;
+    if (name && !draft.recipients.includes(name)) {
+      draft.recipients.push(name);
+      save();
+      search.value = '';
+      filterNames();
+    }
+    showRecipients();
+  };
+  const note = field('What would you like to recognize?', draft.note, value => {
+    draft.note = value;
+    save();
+  }, {long: true});
+  showRecipients();
+  section.append(heading, searchLabel, label, selected, note.label);
+  return section;
+}
+
+function circlePrompt(step) {
+  if (step === 0) return affirmationMenu();
+  if (step === 1) {
+    return choices('How are you feeling? (Optional)', ['Ready','Steady','Need a minute','Pass'],
+      state.circle.mood, false, value => { state.circle.mood = value; persist(); });
+  }
+  if (step === 2) return shoutOutMenu();
+
+  const [key, question] = Object.entries(lesson.breakPrompts)[step - 3];
+  const section = make('section', null, 'break-questions');
+  const answers = state.circle.holidayBreak || {};
+  const response = field(question, answers[key], value => {
+    answers[key] = value;
+    state.circle.holidayBreak = answers;
+    persist();
+  });
+  response.input.placeholder = 'A few words';
+  section.append(make('h3', 'Holiday break'), response.label);
+  return section;
+}
+
+function refreshCircleDay() {
+  const menu = document.querySelector('[data-circle-day]');
+  if (menu && menu.dataset.circleDay !== schoolDay().key) renderStage();
+}
+window.addEventListener('focus', refreshCircleDay);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshCircleDay(); });
+
+function svg(tag,attrs={}){const e=document.createElementNS(svgNS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);return e}
+function graphFigure(type){
+ const square=type==='square',connected=type==='A';
+ const caption=square?'Square sticker area':'Graph '+type;
+ const desc=square?'The origin (0, 0) is an open circle. For positive side lengths the curve passes through (2, 4), (4, 16), and (6, 36) and continues upward.':
+    connected?'A continuous line segment joins (4, 24) and (8, 48).':'Five unconnected points are shown at (4, 24), (5, 30), (6, 36), (7, 42), and (8, 48).';
+ const fig=make('figure',null,'mil-mathgraph'),heading=make('figcaption',caption);
+ const graph=svg('svg',{viewBox:'0 0 310 217',role:'img','aria-label':caption+'. '+desc});
+ const xMax=square?6:9,yMax=square?36:54,axis={l:46,r:287,t:17,b:166};
+ const x=v=>axis.l+v/xMax*(axis.r-axis.l),y=v=>axis.b-v/yMax*(axis.b-axis.t);
+ const stroke=(xa,ya,xb,yb,color,width)=>svg('line',{x1:xa,y1:ya,x2:xb,y2:yb,stroke:color,'stroke-width':width});
+ function tick(textValue,atX,atY,align='middle'){
+  const node=svg('text',{x:atX,y:atY,'text-anchor':align,fill:'#334758','font-size':'11'});node.textContent=textValue;return node;
+ }
+ const grid=svg('g',{'aria-hidden':'true'});
+ for(let i=0;i<=xMax;i++){grid.append(stroke(x(i),axis.t,x(i),axis.b,'#dbe3e8',1),tick(i,x(i),axis.b+16));}
+ for(let j=0;j<=yMax;j+=square?6:12){grid.append(stroke(axis.l,y(j),axis.r,y(j),'#dbe3e8',1),tick(j,axis.l-7,y(j)+3,'end'));}
+ grid.append(stroke(axis.l,axis.t,axis.l,axis.b,'#526a7a',1.4),stroke(axis.l,axis.b,axis.r,axis.b,'#526a7a',1.4));
+ const ylabel=tick(square?'Area (in²)':'Revenue ($)',14,93);ylabel.setAttribute('transform','rotate(-90 14 93)');
+ grid.append(ylabel,tick(square?'Side length (inches)':'Players',167,205));graph.append(grid);
+ if(square){
+  // An exact quadratic Bézier for y = s² in these linear coordinates.
+  graph.append(svg('path',{d:'M '+x(0)+' '+y(0)+' Q '+x(3)+' '+y(0)+' '+x(6)+' '+y(36),fill:'none',stroke:'#215b80','stroke-width':3}));
+  graph.append(svg('circle',{cx:x(0),cy:y(0),r:4.4,fill:'#fff',stroke:'#215b80','stroke-width':2,'aria-label':'Open point at (0, 0), excluded'}));
+  const ex=x(6),ey=y(36),dx=x(6)-x(5.8),dy=y(36)-y(5.8*5.8),len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len;
+  graph.append(svg('path',{d:'M '+(ex-8*ux+3.5*uy)+' '+(ey-8*uy-3.5*ux)+' L '+ex+' '+ey+' L '+(ex-8*ux-3.5*uy)+' '+(ey-8*uy+3.5*ux),fill:'none',stroke:'#215b80','stroke-width':2.4}));
+ } else {
+  if(connected)graph.append(stroke(x(4),y(24),x(8),y(48),'#215b80',3));
+  for(const n of connected?[4,8]:[4,5,6,7,8])graph.append(svg('circle',{cx:x(n),cy:y(6*n),r:3.7,fill:'#215b80'}));
+ }
+ const probe=svg('g',{'aria-hidden':'true','pointer-events':'none'});graph.append(probe);
+ const controls=make('div',null,'graph-controls'),slider=make('input'),label=make('label');
+ slider.type='range';slider.min='0';slider.max=String(xMax);slider.step='0.1';slider.value=square?'3':'6';
+ label.append(document.createTextNode(square?'Side length (inches)':'Horizontal position (players)'),slider);
+ const readout=make('output','Tap the graph or move the slider to read a coordinate.','graph-reading');
+ readout.setAttribute('aria-live','polite');readout.setAttribute('aria-atomic','true');
+ function explore(raw){
+  const value=Math.round(Math.max(0,Math.min(xMax,raw))*10)/10;
+  slider.value=String(value);
+  const exists=square?value>0:value>=4&&value<=8&&(connected||Number.isInteger(value));
+  const out=Math.round((square?value*value:6*value)*100)/100;
+  const text=square?(exists?'('+value+', '+out+') · '+value+' in, '+out+' in²':'0 inches · open endpoint; no printed sticker area here.'):
+      (exists?'('+value+', '+out+') · horizontal value '+value+', revenue $'+out:'At '+value+' on the horizontal axis, this graph has no point.');
+  if(readout.textContent===text)return;
+  readout.textContent=text;slider.setAttribute('aria-valuetext',text);
+  probe.replaceChildren();
+  const guide=stroke(x(value),axis.b,x(value),exists?y(out):axis.t,'#ad4f1c',1.3);
+  guide.setAttribute('stroke-dasharray','3 4');probe.append(guide);
+  if(exists)probe.append(svg('circle',{cx:x(value),cy:y(out),r:5,fill:'#ff9449',stroke:'#62300d','stroke-width':2}));
+ }
+ function inspectAt(event){
+  const matrix=graph.getScreenCTM();if(!matrix)return;
+  const point=graph.createSVGPoint();point.x=event.clientX;point.y=event.clientY;
+  const local=point.matrixTransform(matrix.inverse());
+  if(local.x<axis.l-4||local.x>axis.r+4||local.y<axis.t-4||local.y>axis.b+4)return;
+  let value=(local.x-axis.l)/(axis.r-axis.l)*xMax;
+  if(!square&&!connected){
+   const near=Math.round(value);
+   if(near>=4&&near<=8&&Math.hypot(local.x-x(near),local.y-y(6*near))<8)value=near;
+  }
+  explore(value);
+ }
+ graph.addEventListener('click',inspectAt);
+ graph.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.pointerType==='pen'&&!e.buttons)inspectAt(e);});
+ slider.addEventListener('input',()=>explore(Number(slider.value)));
+ slider.addEventListener('focus',()=>explore(Number(slider.value)));
+ controls.append(label,readout);
+ fig.append(heading,graph,controls);return fig;
+}
+function correct(q,value){
+ if(q.kind==='multi')return Array.isArray(value)&&q.answer.length===value.length&&q.answer.every(v=>value.includes(v));
+ return value===q.answer;
+}
+function question(q,p){
+ if(q.context)p.append(make('p',q.context,'problem-context'));
+ const h=make('h2',q.prompt);
+ if(q.id==='o0'){
+  const head=make('div',null,'cooler-head'),art=make('div',null,'cooler-holder');
+  art.append($('#cooler-template').content.cloneNode(true));head.append(h,art);p.append(head);
+ }else p.append(h);
+ if(q.id==='a1'||q.id==='a1w')p.append($('#sticker-template').content.cloneNode(true));
+ if(q.graph==='square')p.append(graphFigure('square'));
+ if(q.graph==='camp'){const group=make('div',null,'graph-pair');group.append(graphFigure('A'),graphFigure('B'));p.append(group);}
+ const value=state.answers[q.id],locked=!!state.submitted;
+ const save=val=>{if(!locked){state.answers[q.id]=val;persist()}};
+ if(isWritten(q)){
+  const note=make('div',null,'teacher-cue');note.append(make('strong','Teacher-scored response'),make('p','Explain your thinking in 2–3 sentences. Your teacher will read and score your reasoning.'));
+  p.append(note,make('p','Sentence starter: '+q.starter,'writing-starter'));
+  const f=field('Your explanation',value,save,{long:true,disabled:locked});
+  p.append(f.label);
+ }else{
+  const feedback=make('p','','check-result');feedback.setAttribute('aria-live','polite');
+  const check=btn('Check answer',()=>{
+   const answer=state.answers[q.id];
+   feedback.textContent=!has(answer)?'Choose an answer first.':correct(q,answer)?'Correct.':'Take another look at the situation and try again.';
+  });
+  const opts=choices(q.kind==='multi'?'Select all that apply.':'Select one answer.',q.choices,value,q.kind==='multi',v=>{save(v);feedback.textContent='';},locked);
+  p.append(opts);if(!locked)p.append(check,feedback);
+ }
+ if(scaffold){const hint=make('details');hint.append(make('summary','Show a hint'),make('p',q.hint));p.append(hint);}
+ if(locked)p.append(make('p','Submitted on this device.','readonly'));
+}
+function drawTargets(p){
+ p.append(make('h2','Today’s Targets'),make('p','Check each target after you read it and understand what you will practice.'));
+ const fieldset=make('fieldset',null,'choices');fieldset.append(make('legend','I read and understand each target.'));
+ const proceed=btn('I understand',()=>{if(!state.targetChecks.every(Boolean))return;state.understood=true;persist();jump(3);},'primary');
+ academic.targets.forEach((target,i)=>{
+  const row=make('label'),check=make('input');check.type='checkbox';check.checked=!!state.targetChecks[i];check.disabled=!!state.submitted;
+  check.addEventListener('change',()=>{
+   state.targetChecks[i]=check.checked;state.understood=false;persist();
+   proceed.disabled=!state.targetChecks.every(Boolean);
+   refreshGate();
+  });
+  row.append(check,document.createTextNode(target));fieldset.append(row);
+ });
+ proceed.disabled=!state.targetChecks.every(Boolean);
+ p.append(fieldset,make('h3','Learning Standard'),make('p',academic.standard),proceed);
+}
+function refreshGate(){
+ $('#nav').querySelectorAll('button').forEach((b,i)=>{if(i>2)b.disabled=!state.understood;});
+ const next=$('#bottom').querySelector('.primary');if(next&&state.where===2)next.disabled=!state.understood;
+}
+function exportData(){
+ return allItems().map(q=>{
+  const value=state.answers[q.id];
+  const answer=Array.isArray(value)?q.choices.filter(v=>value.includes(v)).join(', '):typeof value==='string'?value.trim():'';
+  const points=isWritten(q)?null:Number(correct(q,value));
+  return {q,label:itemLabel(q),answer,points,scoring:isWritten(q)?(answer?'Awaiting teacher scoring · 2 points possible':'Written response blank · 2 points for teacher review'):(points?'Correct · 1/1':answer?'Incorrect · 0/1':'Blank · 0/1')};
+ });
+}
+function newSummary(rows){
+ const auto=rows.filter(r=>!isWritten(r.q)),written=rows.filter(r=>isWritten(r.q));
+ return [rows.filter(r=>r.answer).length+' of '+rows.length+' responses completed.',
+  'Automatic score: '+auto.reduce((sum,r)=>sum+r.points,0)+'/'+auto.length+' objective points.',
+  'Teacher scoring pending: '+written.filter(r=>r.answer).length+' of '+written.length+' written responses entered, '+written.length*2+' possible points. Your teacher determines the final score out of '+(auto.length+written.length*2)+'.'];
+}
+function archiveRows(archive){
+ if(!archive?.attempt?.answers||typeof archive.attempt.answers!=='object')return [];
+ const answers=archive.attempt.answers;
+ return archive.items.map(({id,q,label})=>{
+  const v=answers[id];let answer='';
+  if(typeof v==='string')answer=v.trim();
+  if(Array.isArray(v)){
+   answer=q.kind==='plot'?v.filter(p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y)).map((p,i)=>(i&&p.cut?'new piece ':'')+'('+p.x+', '+p.y+') '+(p.open?'open':'filled')).join('; '):v.filter(v=>typeof v==='string').join(', ');
+  }
+  const follow=answers[id+'-write-in'];
+  if(q.followUp&&typeof follow==='string'&&follow.trim())answer+=(answer?'\n':'')+q.followUp+'\n'+follow.trim();
+  return {q,label,answer,scoring:'Earlier lesson version · teacher review'};
+ });
+}
+function reportBody(rows,archive){
+ const body=make('div',null,'answer-preview'),submitted=archive?archive.attempt.submitted:state.submitted;
+ body.append(make('div','MATH IS A LANGUAGE · ALGEBRA I','eyebrow'),make('h2',lesson.title+' · Lesson 10'),make('p',archive?'Archived answers · '+archive.name:'Lesson 10 · '+lessonVersion));
+ body.append(make('p',(submitted?'Submitted on device '+submitted:'Draft')+' · Exported '+new Date().toISOString()));
+ if(!archive)newSummary(rows).forEach(t=>body.append(make('p',t)));
+ for(const {q,label,answer,scoring} of rows){
+  const section=make('section');section.append(make('h3',label),make('p',q.prompt));
+  if(q.context)section.prepend(make('p',q.context));
+  section.append(make('p','Response: '+(answer||'Blank')),make('p',scoring));body.append(section);
+ }
+ return body;
+}
+function addExport(panel,archive=false){
+ const getRows=archive?()=>archiveRows(archive):exportData;
+ const box=make('section',null,'export-box'), notice=make('p','','muted'), preview=make('div');
+ notice.setAttribute('role','status');
+ const actions=make('div',null,'export-actions');
+ box.append(make('h3','Export Answers'),make('p','Download, print, or share your math answers with your teacher. Opening Circle stays on your device.'),actions,notice,preview);
+ const available=()=>getRows().some(r=>r.answer);
+ function report(){
+   const rows=getRows(), body=reportBody(rows,archive);
+   const html='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'"><title>Lesson '+lesson.n+' Answers</title><style>body{margin:0;background:#f6f3eb;color:#101827;font:16px/1.5 system-ui,sans-serif}main{max-width:750px;padding:1.2rem;margin:auto}h2{line-height:1.2}h3{color:#5c2c0b}section{padding:.3rem 0;border-bottom:1px solid #ccc}p{overflow-wrap:anywhere;white-space:pre-wrap}svg{width:100%;max-width:435px;display:block;margin:.5rem auto}@media print{body{background:#fff}section{break-inside:avoid}}</style></head><body><main>'+body.innerHTML+'</main></body></html>';
+   const date=new Date().toISOString().replace(/[:.]/g,'-').slice(0,19);
+   return {body,html,rows,name:'Math_Is_A_Language_L'+lesson.n+(archive?'_Previous_':'_Answers_')+date+'.html'};
+ }
+ const guard=fn=>()=>{if(!available()){notice.textContent='Enter at least one math response before exporting.';return;}return fn();};
+ const download=btn('Download answers',guard(()=>{
+   try{
+     const {html,name}=report();const url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
+     const a=make('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
+     setTimeout(()=>URL.revokeObjectURL(url),30000);
+     notice.textContent='Download requested. Check your Downloads folder for the file ending in .html. If it did not appear, use Preview / print or Copy answers.';
+   }catch{notice.textContent='This browser could not start the download. Use Preview / print or Copy answers.';}
+ }),'primary');
+ const share=btn('Share answers',guard(async()=>{
+   try{
+     const {html,name}=report(), file=new File([html],name,{type:'text/html'});
+     if(!navigator.canShare?.({files:[file]})){notice.textContent='This browser cannot share this file directly. Download the file and attach it, or use Preview / print.';return}
+     await navigator.share({files:[file],title:'Math Is a Language · Lesson '+lesson.n+' answers'});
+     notice.textContent='Share sheet closed. Check your app to confirm the file was attached.';
+   }catch(e){notice.textContent=e?.name==='AbortError'?'Sharing canceled.':'Sharing is unavailable. Download the file and attach it, or use Preview / print.';}
+ }));
+ const show=btn('Preview / print',guard(()=>{
+   const {body}=report(), print=btn('Print / save as PDF',()=>{const output=body.cloneNode(true);output.id='mil-print-report';document.body.append(output);document.body.classList.add('printing-report');const cleanup=()=>{document.body.classList.remove('printing-report');output.remove();};window.addEventListener('afterprint',cleanup,{once:true});try{window.print()}catch{cleanup()}});
+   preview.replaceChildren(print,body);notice.textContent='Preview below. Choose Print / save as PDF if your browser offers it.';
+ }));
+ const copy=btn('Copy answers',guard(async()=>{
+   const {body}=report(); const data=[...body.children].map(n=>n.tagName==='SECTION'?[...n.children].map(c=>c.textContent).join('\n'):n.textContent).join('\n\n');
+   try{await navigator.clipboard.writeText(data);notice.textContent='Answers and score details copied.';}
+   catch{const t=make('textarea',null,'export-fallback');t.value=data;t.readOnly=true;t.rows=9;t.setAttribute('aria-label','Answers to copy');preview.replaceChildren(t);t.focus();t.select();notice.textContent='Select and copy the answers below.';}
+ }));
+ actions.append(download);if(typeof navigator.share==='function')actions.append(share);actions.append(show,copy);
+ panel.append(box);
+}
+function renderReview(p){
+ const rows=exportData(),blankWriting=rows.filter(r=>isWritten(r.q)&&!r.answer);
+ p.append(make('h2',state.submitted?'Submitted on this device':'Review your answers'));
+ newSummary(rows).forEach(t=>p.append(make('p',t)));
+ if(blankWriting.length){
+  const warning=make('section',null,'teacher-cue');warning.append(make('strong',blankWriting.length+' teacher-scored '+(blankWriting.length===1?'response is':'responses are')+' blank.'));
+  if(!state.submitted){
+   warning.append(make('p','Go back and add your thinking before submitting.'));
+   for(const r of blankWriting)warning.append(btn('Return to '+r.label,()=>openItem(r.q.id)));
+  }
+  p.append(warning);
+ }
+ const results=make('details');results.append(make('summary','Review each item'));
+ const grid=make('div',null,'review-grid');
+ for(const r of rows){const row=make('div');row.append(btn(r.label,()=>openItem(r.q.id)),make('span',r.scoring));grid.append(row);}
+ results.append(grid);p.append(results);
+ if(state.submitted){
+  p.append(make('p','This attempt is locked. Export your answers and turn in the file using your teacher’s directions.','readonly'));
+  p.append(btn('Start a new attempt',()=>{if(confirm('Start again and replace this device’s current attempt? Export your answers first if you want to keep them.')){state=fresh();persist();renderStage();}}));
+ }else{
+  p.append(btn('Submit on this device',()=>{
+   const blanks=rows.filter(r=>!r.answer).length;
+   if(!confirm((blanks?blanks+' math responses are blank. ':'')+'Lock your answers on this device?'))return;
+   state.submitted=new Date().toISOString();persist('Submitted on this device. Export your work to turn it in.');renderStage();stage.focus();
+  },'primary'));
+ }
+ addExport(p);
+}
+function renderStage(){
+ const s=state.where,i=state.step;
+ document.body.classList.toggle('in-circle',s===0);
+ const nav=$('#nav');nav.replaceChildren(...stages.map((name,n)=>{
+  const b=btn(name,()=>jump(n));if(n===s)b.setAttribute('aria-current','step');
+  if(n>2)b.disabled=!state.understood;return b;
+ }));
+ const row=make('div',null,'layout single'),p=make('article',null,'card');row.append(p);
+ const item=stageItems[s]?.[i];
+ p.append(make('div',stages[s]+(item?' · '+itemLabel(item):''),'tag'));
+ if(s===0){p.dataset.circleDay=schoolDay().key;p.append(circlePrompt(i));}
+ else if(item)question(item,p);
+ else if(s===2)drawTargets(p);
+ else if(s===3){p.append(make('h2','Notes / Guide'));academic.notes.forEach(t=>p.append(make('p',t)));const demo=make('details');demo.append(make('summary','Explore a graph on the board'),graphFigure('square'));p.append(demo);}
+ else if(s===6)renderReview(p);
+ stage.replaceChildren(row);
+ const prev=btn('Back',()=>move(-1)),next=btn('Next',()=>move(1),'primary');
+ prev.disabled=s===0&&i===0;next.disabled=s===6||(s===2&&!state.understood);
+ $('#bottom').replaceChildren(prev,next,make('span',state.submitted?'Submitted on this device':'Local auto-save','muted'));
+}
+function renderLesson(){
+ const h=make('div',null,'hero'),title=make('h1',lesson.title);title.id='title';
+ h.append(make('div','UNIT 4 / LESSON 10','eyebrow'),title);
+ $('#hero').replaceChildren(h);renderStage();
+}
+const hints=make('label'),toggle=make('input');toggle.type='checkbox';
+toggle.addEventListener('change',()=>{scaffold=toggle.checked;renderStage();});hints.append(toggle,document.createTextNode(' Show hints'));
+$('#picker').append(hints);
+load();renderLesson();
+for(const earlier of archives){
+ const archive=make('details',null,'archive-panel');
+ archive.append(make('summary','Earlier saved answers · '+earlier.name),make('p','These answers belong to the previous lesson. You can export them separately for your teacher.'));
+ addExport(archive,earlier);$('#picker').after(archive);
+}
+if(!persisted)status.textContent='Browser storage is unavailable. Export before closing.';
+
+</script>
+</body></html>
