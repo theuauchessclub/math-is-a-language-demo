@@ -530,6 +530,54 @@ function correct(q,value){
  if(q.kind==='multi')return Array.isArray(value)&&q.answer.length===value.length&&q.answer.every(v=>value.includes(v));
  return value===q.answer;
 }
+let activeReading;
+function stopReading(){
+ if(!activeReading)return;
+ const {button}=activeReading;
+ activeReading=undefined;
+ window.speechSynthesis.cancel();
+ button.textContent='Read aloud';
+}
+function spokenMath(text){
+ return text.replace(/\b([A-Za-z])\(([a-z]|[−-]?\d+(?:\.\d+)?)\)/g,'$1 of $2')
+  .replace(/=\s*(\d+)([a-z])\b/g,'equals $1 times $2')
+  .replace(/=/g,' equals ')
+  .replace(/²/g,' squared')
+  .replace(/°C/g,' degrees Celsius')
+  .replace(/−(?=\d)/g,'negative ')
+  .replace(/_+/g,'blank');
+}
+function readAloudControl(getText){
+ const status=make('span','','muted');
+ status.setAttribute('role','status');
+ const button=btn('Read aloud',()=>{
+  if(activeReading?.button===button){stopReading();return;}
+  stopReading();
+  status.textContent='';
+  const speech=new SpeechSynthesisUtterance(spokenMath(getText()));
+  speech.lang='en-US';
+  speech.rate=0.9;
+  activeReading={button,speech};
+  button.textContent='Stop reading';
+  const finish=event=>{
+   if(activeReading?.speech!==speech)return;
+   activeReading=undefined;
+   button.textContent='Read aloud';
+   if(event.type==='error')status.textContent=' Read aloud could not play on this device.';
+  };
+  speech.onend=finish;
+  speech.onerror=finish;
+  try{window.speechSynthesis.speak(speech);}catch{finish({type:'error'});}
+ });
+ if(!window.speechSynthesis||typeof window.SpeechSynthesisUtterance!=='function'){
+  button.disabled=true;
+  status.textContent=' Read aloud is unavailable in this browser.';
+ }
+ const control=make('div');
+ control.append(button,status);
+ return control;
+}
+window.addEventListener('pagehide',stopReading);
 function question(q,p){
  if(q.context)p.append(make('p',q.context,'problem-context'));
  const h=make('h2',q.prompt);
@@ -537,6 +585,13 @@ function question(q,p){
   const head=make('div',null,'cooler-head'),art=make('div',null,'cooler-holder');
   art.append($('#cooler-template').content.cloneNode(true));head.append(h,art);p.append(head);
  }else p.append(h);
+ p.append(readAloudControl(()=>{
+  const illustrations=Array.from(p.querySelectorAll('[role="img"][aria-label]'),node=>node.getAttribute('aria-label'));
+  const directions=isWritten(q)?['Explain your thinking in 2 to 3 sentences.',q.starter&&'Sentence starter: '+q.starter]:
+   [q.kind==='multi'?'Select all that apply.':'Select one answer.',...q.choices.map((choice,index)=>'Choice '+(index+1)+': '+choice)];
+  const hint=p.querySelector('details[open] p')?.textContent;
+  return [q.context,q.prompt,...illustrations,...directions,hint&&'Hint: '+hint].filter(Boolean).join('\n');
+ }));
  if(q.id==='a1'||q.id==='a1w')p.append($('#sticker-template').content.cloneNode(true));
  if(q.graph==='square')p.append(graphFigure('square'));
  if(q.graph==='camp'){const group=make('div',null,'graph-pair');group.append(graphFigure('A'),graphFigure('B'));p.append(group);}
@@ -690,6 +745,7 @@ function renderReview(p){
  addExport(p);
 }
 function renderStage(){
+ stopReading();
  const s=state.where,i=state.step;
  document.body.classList.toggle('in-circle',s===0);
  const nav=$('#nav');nav.replaceChildren(...stages.map((name,n)=>{
